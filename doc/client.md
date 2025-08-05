@@ -6,33 +6,27 @@ The following parameters are configurable for the API Client:
 | Parameter | Type | Description |
 |  --- | --- | --- |
 | httpClientConfig | [`Consumer<HttpClientConfiguration.Builder>`](../doc/http-client-configuration-builder.md) | Set up Http Client Configuration instance. |
-| bearerTokenCredentials | [`BearerTokenCredentials`](auth/oauth-2-bearer-token.md) | The Credentials Setter for OAuth 2 Bearer token |
-| queryTokenCredentials | [`QueryTokenCredentials`](auth/custom-query-parameter.md) | The Credentials Setter for Custom Query Parameter |
+| customHeaderAuthenticationCredentials | [`CustomHeaderAuthenticationCredentials`](auth/custom-header-signature.md) | The Credentials Setter for Custom Header Signature |
 
 The API client can be initialized as follows:
 
 ```java
-import co.pandascore.api.PandaScoreRESTAPIForAllVideogamesClient;
-import co.pandascore.api.authentication.BearerTokenModel;
-import co.pandascore.api.authentication.QueryTokenModel;
-import co.pandascore.api.exceptions.ApiException;
+import com.rapidapi.p.wftgeodb.GeoDBCitiesAPIClient;
+import com.rapidapi.p.wftgeodb.authentication.CustomHeaderAuthenticationModel;
+import com.rapidapi.p.wftgeodb.exceptions.ApiException;
 import java.io.IOException;
 
-PandaScoreRESTAPIForAllVideogamesClient client = new PandaScoreRESTAPIForAllVideogamesClient.Builder()
+GeoDBCitiesAPIClient client = new GeoDBCitiesAPIClient.Builder()
     .httpClientConfig(configBuilder -> configBuilder
             .timeout(0))
-    .bearerTokenCredentials(new BearerTokenModel.Builder(
-            "AccessToken"
-        )
-        .build())
-    .queryTokenCredentials(new QueryTokenModel.Builder(
-            "token"
+    .customHeaderAuthenticationCredentials(new CustomHeaderAuthenticationModel.Builder(
+            "x-rapidapi-key"
         )
         .build())
     .build();
 ```
 
-## PandaScore REST API for All VideogamesClient Class
+## GeoDB Cities APIClient Class
 
 The gateway for the SDK. This class acts as a factory for the Controllers and also holds the configuration of the SDK.
 
@@ -40,14 +34,8 @@ The gateway for the SDK. This class acts as a factory for the Controllers and al
 
 | Name | Description | Return Type |
 |  --- | --- | --- |
-| `getIncidentsController()` | Provides access to Incidents controller. | `IncidentsController` |
-| `getLeaguesController()` | Provides access to Leagues controller. | `LeaguesController` |
-| `getMatchesController()` | Provides access to Matches controller. | `MatchesController` |
-| `getPlayersController()` | Provides access to Players controller. | `PlayersController` |
-| `getSeriesController()` | Provides access to Series controller. | `SeriesController` |
-| `getTeamsController()` | Provides access to Teams controller. | `TeamsController` |
-| `getTournamentsController()` | Provides access to Tournaments controller. | `TournamentsController` |
-| `getVideogamesController()` | Provides access to Videogames controller. | `VideogamesController` |
+| `getGeoController()` | Provides access to Geo controller. | `GeoController` |
+| `getLocaleController()` | Provides access to Locale controller. | `LocaleController` |
 
 ### Methods
 
@@ -57,8 +45,7 @@ The gateway for the SDK. This class acts as a factory for the Controllers and al
 | `getEnvironment()` | Current API environment. | `Environment` |
 | `getHttpClient()` | The HTTP Client instance to use for making HTTP requests. | `HttpClient` |
 | `getHttpClientConfig()` | Http Client Configuration instance. | [`ReadonlyHttpClientConfiguration`](../doc/http-client-configuration.md) |
-| `getBearerTokenCredentials()` | The credentials to use with BearerToken. | [`BearerTokenCredentials`](auth/oauth-2-bearer-token.md) |
-| `getQueryTokenCredentials()` | The credentials to use with QueryToken. | [`QueryTokenCredentials`](auth/custom-query-parameter.md) |
+| `getCustomHeaderAuthenticationCredentials()` | The credentials to use with CustomHeaderAuthentication. | [`CustomHeaderAuthenticationCredentials`](auth/custom-header-signature.md) |
 | `getBaseUri(Server server)` | Get base URI by current environment | `String` |
 | `getBaseUri()` | Get base URI by current environment | `String` |
 
